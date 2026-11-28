@@ -17,6 +17,12 @@
 | 2026-11-07 | Push con token GitHub classico (scope `repo`, 90 gg) | Nel token fine-grained non era disponibile il permesso Contents | Token fine-grained limitato al repo |
 | 2026-11-25 | `sms_received` escluso dalle feature del modello | SMS solo con lead time ≥ 3 gg (0% sotto); effetto grezzo +11 pt no-show, ma a parità di lead time -3/-7 pt (paradosso di Simpson). Non noto al momento dello score; è un'azione, non una caratteristica | Usarlo come feature |
 | 2026-11-25 | Assertions Dataform sulla tabella clean: `appointment_id` univoco, chiavi non nulle, `age >= 0`, `lead_time_days >= 0` | Il WHERE fa la pulizia, l'assertion garantisce che resti fatta; blocca dati rotti prima del modello | Controlli manuali dei conteggi |
+| 2026-11-28 | Tabella feature in `noshow_features`, solo informazioni note alla prenotazione | Evitare leakage; dataset separato raw → clean → features | Includere sms_received; storico no-show del paziente (rimandato: PatientId ha perso precisione) |
+| 2026-11-28 | Split temporale: train < 2016-05-30 (~68%), test ≥ 2016-05-30 (~32%) | Simula la produzione: si addestra sul passato e si prevede il futuro | Split casuale (sovrastima le performance) |
+| 2026-11-28 | Baseline BQML regressione logistica con `auto_class_weights`, addestrata da Dataform (`operations`, tag `training`) | Training versionato e riproducibile nella stessa catena dei dati; classi 80/20 | CREATE MODEL lanciato a mano in console |
+| 2026-11-28 | `dependOnDependencyAssertions: true` sulla tabella feature | Di default Dataform non aspetta le assertions: senza, feature e training partirebbero anche con dati rotti | Lasciare il comportamento di default |
+| 2026-11-28 | Metriche baseline sul test: AUC 0,714, precision 0,288, recall 0,732 (soglia 0,5). Accuracy non usata | Con classi 80/20 l'accuracy è fuorviante (il modello "sempre presente" fa 81,5%) | Ottimizzare l'accuracy |
+| 2026-11-28 | La soglia di decisione si sceglie in base alla capacità del call center, non 0,5 | Con 0,5 il modello segnala ~metà dei pazienti: inutilizzabile operativamente | Soglia di default 0,5 |
 ```
 
 

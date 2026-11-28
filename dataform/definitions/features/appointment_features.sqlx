@@ -1,0 +1,32 @@
+config {
+  type: "table",
+  schema: "noshow_features",
+  dependOnDependencyAssertions: true,
+  description: "Feature per il modello no-show. Solo informazioni note al momento della prenotazione (no sms_received)."
+}
+
+SELECT
+  -- identificativi (NON sono feature: servono per split e controlli)
+  appointment_id,
+  appointment_date,
+
+  -- feature: tempo
+  lead_time_days,
+  lead_time_days = 0                         AS is_same_day,
+  FORMAT_DATE('%A', appointment_date)        AS appointment_weekday,
+  EXTRACT(HOUR FROM scheduled_at)            AS booking_hour,
+
+  -- feature: paziente
+  age,
+  gender,
+  neighbourhood,
+  has_scholarship,
+  has_hypertension,
+  has_diabetes,
+  has_alcoholism,
+  handicap_level,
+
+  -- target: quello che il modello deve indovinare
+  is_no_show
+
+FROM ${ref("noshow_clean", "appointments")}

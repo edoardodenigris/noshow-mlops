@@ -1,0 +1,22 @@
+config {
+  type: "operations",
+  schema: "noshow_ml",
+  tags: ["training"],
+  description: "Baseline: regressione logistica BQML. Train fino al 2016-05-29, test dal 2016-05-30."
+}
+
+CREATE SCHEMA IF NOT EXISTS `noshow-mlops.noshow_ml`
+OPTIONS (location = 'us-central1')
+
+---
+
+CREATE OR REPLACE MODEL `noshow-mlops.noshow_ml.baseline_logreg`
+OPTIONS (
+  model_type = 'LOGISTIC_REG',
+  input_label_cols = ['is_no_show'],
+  data_split_method = 'NO_SPLIT',
+  auto_class_weights = TRUE
+) AS
+SELECT * EXCEPT (appointment_id, appointment_date)
+FROM ${ref("noshow_features", "appointment_features")}
+WHERE appointment_date < '2016-05-30'
