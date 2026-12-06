@@ -20,4 +20,4 @@ OPTIONS (
 ) AS
 SELECT * EXCEPT (appointment_id, appointment_date)
 FROM ${ref("noshow_features", "appointment_features")}
-WHERE appointment_date < '2016-05-30'
+WHERE appointment_date < '${dataform.projectConfig.vars.train_cutoff_date}'

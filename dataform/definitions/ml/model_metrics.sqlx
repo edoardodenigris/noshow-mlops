@@ -1,0 +1,24 @@
+config {
+  type: "incremental",
+  schema: "noshow_ml",
+  tags: ["training"],
+  description: "Storico delle metriche del modello: una riga per ogni training, valutato sul periodo di test."
+}
+
+SELECT
+  CURRENT_TIMESTAMP()                                      AS evaluated_at,
+  'baseline_logreg'                                        AS model_name,
+  DATE('${dataform.projectConfig.vars.train_cutoff_date}') AS train_cutoff_date,
+  roc_auc,
+  precision,
+  recall,
+  f1_score,
+  log_loss
+FROM ML.EVALUATE(
+  MODEL ${ref("noshow_ml", "baseline_logreg")},
+  (
+    SELECT * EXCEPT (appointment_id, appointment_date)
+    FROM ${ref("noshow_features", "appointment_features")}
+    WHERE appointment_date >= '${dataform.projectConfig.vars.train_cutoff_date}'
+  )
+)

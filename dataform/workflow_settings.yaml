@@ -6,3 +6,4 @@ defaultAssertionDataset: noshow_assertions
 
 vars:
   call_capacity: "0.10"
+  train_cutoff_date: "2016-05-30"

@@ -29,6 +29,9 @@
 | 2026-12-06 | Tabella `noshow_ml.call_list` nella catena Dataform; operation del modello con `hasOutput: true` | La lista dipende da modello e feature via `ref`: sempre aggiornata e nell'ordine giusto | Lista generata a mano in console |
 | 2026-12-06 | `is_no_show_effettivo` nella lista solo per backtest | In produzione il dato non esiste al momento della chiamata, e dopo è "sporcato" dalla chiamata stessa (feedback loop) | Usarlo come metrica di produzione |
 | 2026-12-06 | Efficacia della telefonata non nota: in produzione serve un gruppo di controllo casuale tra i pazienti a rischio | Unico modo per misurare i no-show evitati e monitorare il modello su dati non influenzati dall'intervento | Stimare l'impatto con un'ipotesi fissa |
+| 2026-12-06 | Data di taglio train/test come variabile (`train_cutoff_date`) | Usata da training, lista e metriche: i file non possono andare fuori sincrono (rischio di valutare su dati già visti) | Data scritta a mano in ogni file |
+| 2026-12-06 | Tabella `noshow_ml.model_metrics` di tipo `incremental`: una riga per ogni training | Storico delle performance per confrontare i modelli nel tempo; base per champion/challenger | Metriche guardate solo in console; tabella ricreata a ogni run |
+| 2026-12-06 | Tag `daily` (clean, feature, lista) e `training` (modello, metriche) | Scoring ogni giorno, training periodico: ritmi e costi diversi. Le assertions ereditano il tag della tabella | Riaddestrare a ogni run |
 ```
 
 

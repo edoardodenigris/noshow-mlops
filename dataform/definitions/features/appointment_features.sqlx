@@ -1,5 +1,6 @@
 config {
   type: "table",
+  tags: ["daily"],
   schema: "noshow_features",
   dependOnDependencyAssertions: true,
   description: "Feature per il modello no-show. Solo informazioni note al momento della prenotazione (no sms_received)."

@@ -1,5 +1,6 @@
 config {
   type: "table",
+  tags: ["daily"],
   schema: "noshow_ml",
   description: "Lista giornaliera dei pazienti da chiamare: il top call_capacity di ogni giorno per probabilità di no-show. Scoring sul periodo di test (dal 2016-05-30)."
 }
@@ -13,7 +14,7 @@ WITH scored AS (
   FROM ML.PREDICT(
     MODEL ${ref("noshow_ml", "baseline_logreg")},
     (SELECT * FROM ${ref("noshow_features", "appointment_features")}
-     WHERE appointment_date >= '2016-05-30')
+     WHERE appointment_date >= '${dataform.projectConfig.vars.train_cutoff_date}')
   )
 )
 

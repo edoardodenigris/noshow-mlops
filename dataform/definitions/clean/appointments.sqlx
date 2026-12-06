@@ -1,5 +1,6 @@
 config {
   type: "table",
+  tags: ["daily"],
   description: "Appuntamenti puliti: tipi corretti, nomi chiari, righe incoerenti escluse.",
   assertions: {
     uniqueKey: ["appointment_id"],
