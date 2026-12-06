@@ -1,0 +1,30 @@
+config {
+  type: "table",
+  schema: "noshow_ml",
+  description: "Lista giornaliera dei pazienti da chiamare: il top call_capacity di ogni giorno per probabilità di no-show. Scoring sul periodo di test (dal 2016-05-30)."
+}
+
+WITH scored AS (
+  SELECT
+    appointment_id,
+    appointment_date,
+    (SELECT p.prob FROM UNNEST(predicted_is_no_show_probs) p WHERE p.label = TRUE) AS prob_no_show,
+    is_no_show
+  FROM ML.PREDICT(
+    MODEL ${ref("noshow_ml", "baseline_logreg")},
+    (SELECT * FROM ${ref("noshow_features", "appointment_features")}
+     WHERE appointment_date >= '2016-05-30')
+  )
+)
+
+SELECT
+  appointment_id,
+  appointment_date,
+  ROUND(prob_no_show, 4) AS prob_no_show,
+  RANK() OVER (PARTITION BY appointment_date ORDER BY prob_no_show DESC) AS posizione_nel_giorno,
+  PERCENT_RANK() OVER (PARTITION BY appointment_date ORDER BY prob_no_show DESC)
+    < ${dataform.projectConfig.vars.call_capacity} AS da_chiamare,
+
+  -- solo per il backtest: in produzione questo dato non esiste ancora
+  is_no_show AS is_no_show_effettivo
+FROM scored

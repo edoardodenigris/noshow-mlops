@@ -23,6 +23,12 @@
 | 2026-11-28 | `dependOnDependencyAssertions: true` sulla tabella feature | Di default Dataform non aspetta le assertions: senza, feature e training partirebbero anche con dati rotti | Lasciare il comportamento di default |
 | 2026-11-28 | Metriche baseline sul test: AUC 0,714, precision 0,288, recall 0,732 (soglia 0,5). Accuracy non usata | Con classi 80/20 l'accuracy è fuorviante (il modello "sempre presente" fa 81,5%) | Ottimizzare l'accuracy |
 | 2026-11-28 | La soglia di decisione si sceglie in base alla capacità del call center, non 0,5 | Con 0,5 il modello segnala ~metà dei pazienti: inutilizzabile operativamente | Soglia di default 0,5 |
+| 2026-12-06 | Dataform CLI installata in `~/tools/dataform` con PATH in `~/.bashrc` | Cloud Shell conserva solo la home: l'installazione globale spariva dopo ogni pausa | `npm install -g` a ogni sessione; script `~/.customize_environment` |
+| 2026-12-06 | Policy di recall: chiamare ogni giorno il top 10% degli appuntamenti per probabilità di no-show | Backtest: 30-38% di telefonate utili al giorno contro 17-20% del caso (lift ~1,7-2); la soglia deriva dalla capacità del call center | Soglia fissa 0,5; top % sull'intero periodo invece che per giorno |
+| 2026-12-06 | Capacità come variabile Dataform (`call_capacity` in `workflow_settings.yaml`) | Separare configurazione e codice: si cambia la capacità senza toccare la logica | Valore scritto nel SQL |
+| 2026-12-06 | Tabella `noshow_ml.call_list` nella catena Dataform; operation del modello con `hasOutput: true` | La lista dipende da modello e feature via `ref`: sempre aggiornata e nell'ordine giusto | Lista generata a mano in console |
+| 2026-12-06 | `is_no_show_effettivo` nella lista solo per backtest | In produzione il dato non esiste al momento della chiamata, e dopo è "sporcato" dalla chiamata stessa (feedback loop) | Usarlo come metrica di produzione |
+| 2026-12-06 | Efficacia della telefonata non nota: in produzione serve un gruppo di controllo casuale tra i pazienti a rischio | Unico modo per misurare i no-show evitati e monitorare il modello su dati non influenzati dall'intervento | Stimare l'impatto con un'ipotesi fissa |
 ```
 
 

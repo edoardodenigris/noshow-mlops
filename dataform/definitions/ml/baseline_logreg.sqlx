@@ -1,6 +1,7 @@
 config {
   type: "operations",
   schema: "noshow_ml",
+  hasOutput: true,
   tags: ["training"],
   description: "Baseline: regressione logistica BQML. Train fino al 2016-05-29, test dal 2016-05-30."
 }

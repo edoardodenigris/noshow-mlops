@@ -3,3 +3,6 @@ defaultProject: noshow-mlops
 defaultLocation: us-central1
 defaultDataset: noshow_clean
 defaultAssertionDataset: noshow_assertions
+
+vars:
+  call_capacity: "0.10"
