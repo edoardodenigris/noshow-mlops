@@ -32,6 +32,9 @@
 | 2026-12-06 | Data di taglio train/test come variabile (`train_cutoff_date`) | Usata da training, lista e metriche: i file non possono andare fuori sincrono (rischio di valutare su dati già visti) | Data scritta a mano in ogni file |
 | 2026-12-06 | Tabella `noshow_ml.model_metrics` di tipo `incremental`: una riga per ogni training | Storico delle performance per confrontare i modelli nel tempo; base per champion/challenger | Metriche guardate solo in console; tabella ricreata a ogni run |
 | 2026-12-06 | Tag `daily` (clean, feature, lista) e `training` (modello, metriche) | Scoring ogni giorno, training periodico: ritmi e costi diversi. Le assertions ereditano il tag della tabella | Riaddestrare a ogni run |
+| 2026-12-06 | Automazione con GitHub Actions: `dataform-daily.yml` (ogni giorno) e `dataform-training.yml` (ogni lunedì: daily + training) | Serve comunque per il CI/CD, gratis, trasferibile tra cloud. Il training rilancia prima il daily: ordine garantito anche con ritardi della sveglia | Scheduling nativo Dataform o Cloud Scheduler + Workflows (scelta preferibile in un'azienda tutta su GCP) |
+| 2026-12-06 | Autenticazione senza chiavi con Workload Identity Federation (pool `github-pool`, provider limitato al repo `edoardodenigris/noshow-mlops`) | Nessun segreto salvato su GitHub; pass temporanei; la condizione sul repo impedisce l'uso da altri repo | Chiave JSON di service account come secret di GitHub |
+| 2026-12-06 | Service account dedicato `dataform-runner` con soli `bigquery.jobUser` e `bigquery.dataEditor` | Minimo privilegio: danno massimo limitato a BigQuery | Usare il proprio account o il service account di default (ruolo editor) |
 ```
 
 
