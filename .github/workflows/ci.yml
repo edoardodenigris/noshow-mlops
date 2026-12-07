@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main]          # a ogni push sul ramo principale
+  pull_request:               # e a ogni proposta di modifica (pull request)
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: dataform
+
+    steps:
+      - name: Scarica il codice del repo
+        uses: actions/checkout@v4
+
+      - name: Autenticazione su Google Cloud (senza chiavi)
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/943816218172/locations/global/workloadIdentityPools/github-pool/providers/github-provider
+          service_account: dataform-runner@noshow-mlops.iam.gserviceaccount.com
+
+      - name: Installa Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Installa Dataform
+        run: npm install -g @dataform/cli@3.1.4
+
+      - name: Crea il file di credenziali di Dataform
+        run: echo '{"projectId":"noshow-mlops","location":"us-central1"}' > .df-credentials.json
+
+      - name: Controllo 1 - il codice compila?
+        run: dataform compile
+
+      - name: Controllo 2 - BigQuery accetta il SQL? (dry run, non crea niente)
+        run: dataform run --dry-run
