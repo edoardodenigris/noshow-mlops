@@ -35,6 +35,8 @@
 | 2026-12-06 | Automazione con GitHub Actions: `dataform-daily.yml` (ogni giorno) e `dataform-training.yml` (ogni lunedì: daily + training) | Serve comunque per il CI/CD, gratis, trasferibile tra cloud. Il training rilancia prima il daily: ordine garantito anche con ritardi della sveglia | Scheduling nativo Dataform o Cloud Scheduler + Workflows (scelta preferibile in un'azienda tutta su GCP) |
 | 2026-12-06 | Autenticazione senza chiavi con Workload Identity Federation (pool `github-pool`, provider limitato al repo `edoardodenigris/noshow-mlops`) | Nessun segreto salvato su GitHub; pass temporanei; la condizione sul repo impedisce l'uso da altri repo | Chiave JSON di service account come secret di GitHub |
 | 2026-12-06 | Service account dedicato `dataform-runner` con soli `bigquery.jobUser` e `bigquery.dataEditor` | Minimo privilegio: danno massimo limitato a BigQuery | Usare il proprio account o il service account di default (ruolo editor) |
+| 2026-12-07 | Controllo di freschezza su `call_list` come query pianificata BigQuery (ogni giorno 07:00 UTC, email in caso di errore, log in `noshow_ml.freshness_log`) | Il primo run schedulato di GitHub è stato saltato senza nessun avviso: l'assenza di un run non fa scattare allarmi. Il controllo gira su un sistema indipendente da quello che sorveglia | Nessun monitoraggio; controllo dentro GitHub Actions (fallirebbe insieme alla sveglia) |
+| 2026-12-07 | Query pianificata creata da console, ricetta versionata in `monitoring/freshness_check.sql` con le impostazioni di deploy nei commenti | Eccezione alla regola "tutto da codice": un solo oggetto piccolo; la ricetta nel repo permette di ricrearlo | Creazione via `bq mk` o Terraform (più robusto, rimandato) |
 ```
 
 
