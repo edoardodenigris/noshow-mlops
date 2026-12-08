@@ -37,6 +37,10 @@
 | 2026-12-06 | Service account dedicato `dataform-runner` con soli `bigquery.jobUser` e `bigquery.dataEditor` | Minimo privilegio: danno massimo limitato a BigQuery | Usare il proprio account o il service account di default (ruolo editor) |
 | 2026-12-07 | Controllo di freschezza su `call_list` come query pianificata BigQuery (ogni giorno 07:00 UTC, email in caso di errore, log in `noshow_ml.freshness_log`) | Il primo run schedulato di GitHub è stato saltato senza nessun avviso: l'assenza di un run non fa scattare allarmi. Il controllo gira su un sistema indipendente da quello che sorveglia | Nessun monitoraggio; controllo dentro GitHub Actions (fallirebbe insieme alla sveglia) |
 | 2026-12-07 | Query pianificata creata da console, ricetta versionata in `monitoring/freshness_check.sql` con le impostazioni di deploy nei commenti | Eccezione alla regola "tutto da codice": un solo oggetto piccolo; la ricetta nel repo permette di ricrearlo | Creazione via `bq mk` o Terraform (più robusto, rimandato) |
+| 2026-12-08 | `main` protetto con ruleset `protect-main`: pull request obbligatoria, controllo CI `check` obbligatorio, nessun bypass, 0 approvazioni | `main` è il codice eseguito in produzione: il CI sulla PR fa da cancello (prima del merge), non solo da allarme (dopo il push) | Push diretto su `main` con CI solo come allarme |
+| 2026-12-08 | Collaudo CI con PR volutamente rotta (virgola mancante): compile OK, dry run fallito, merge bloccato; dopo la correzione CI verde e merge sbloccato. PR chiusa senza merge | Un controllo mai visto fallire non è verificato | Fidarsi del CI solo verde |
+| 2026-12-08 | Lo scheduling verrà spostato da GitHub Actions allo scheduling nativo di Dataform in GCP | In 2 giorni la sveglia GitHub ha ritardato di 12 ore e saltato 2 mattine; il guardiano lo ha rilevato e notificato via email | Tenere la sveglia su GitHub |
+| 2026-12-08 | Email del guardiano da rendere visibili (filtro/etichetta in Gmail) | L'email di allarme è arrivata ma non è stata notata: un allarme non visto non serve | Lasciare le email nella posta normale |
 ```
 
 
