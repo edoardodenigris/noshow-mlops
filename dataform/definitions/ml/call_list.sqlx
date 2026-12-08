@@ -20,7 +20,7 @@ WITH scored AS (
 
 SELECT
   appointment_id,
-  appointment_date,
+  appointment_date
   ROUND(prob_no_show, 4) AS prob_no_show,
   RANK() OVER (PARTITION BY appointment_date ORDER BY prob_no_show DESC) AS posizione_nel_giorno,
   PERCENT_RANK() OVER (PARTITION BY appointment_date ORDER BY prob_no_show DESC)
