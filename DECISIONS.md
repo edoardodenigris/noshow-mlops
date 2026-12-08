@@ -41,6 +41,9 @@
 | 2026-12-08 | Collaudo CI con PR volutamente rotta (virgola mancante): compile OK, dry run fallito, merge bloccato; dopo la correzione CI verde e merge sbloccato. PR chiusa senza merge | Un controllo mai visto fallire non è verificato | Fidarsi del CI solo verde |
 | 2026-12-08 | Lo scheduling verrà spostato da GitHub Actions allo scheduling nativo di Dataform in GCP | In 2 giorni la sveglia GitHub ha ritardato di 12 ore e saltato 2 mattine; il guardiano lo ha rilevato e notificato via email | Tenere la sveglia su GitHub |
 | 2026-12-08 | Email del guardiano da rendere visibili (filtro/etichetta in Gmail) | L'email di allarme è arrivata ma non è stata notata: un allarme non visto non serve | Lasciare le email nella posta normale |
+| 2026-12-08 | Cloud Scheduler (us-central1, fuso `Europe/Rome`): `dataform-daily-schedule` mar-dom 06:15 → job `dataform-daily`; `dataform-training-schedule` lun 06:15 → job `dataform-training` (che include il giro daily) | Sveglia affidabile dentro GCP, fuso italiano con ora legale gestita; il lunedì il daily non gira due volte | Sveglie GitHub Actions (ritardi di 12 h e mattine saltate) |
+| 2026-12-08 | Service account dedicato `scheduler-invoker` con solo `roles/run.invoker`, assegnato sui due job (non sul progetto). Testato: esecuzione con "RUN BY scheduler-invoker" | Minimo privilegio: chi avvia i job non può toccare i dati, chi lavora sui dati non può avviare altro | Riutilizzare `dataform-runner`; ruolo a livello di progetto |
+| 2026-12-08 | Rimossi `dataform-daily.yml` e `dataform-training.yml`; GitHub resta solo per il CI (`ci.yml`). Piano B manuale: `gcloud run jobs execute` o pulsante Esegui in console | Una sola strada di esecuzione: evita che GitHub (codice di `main`) e Cloud Run (immagine `v1`) eseguano versioni diverse | Tenere i workflow GitHub con solo esecuzione manuale |
 ```
 
 
